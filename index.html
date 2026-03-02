@@ -514,6 +514,173 @@
         .flash { animation: lineClearFlash 0.3s ease; }
     </style>
 </head>
+    <style>
+/* ── SHOP BANNER ── */
+#shopBanner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  background: linear-gradient(
+    90deg,
+    #1a0800 0%,
+    #3d1200 8%,
+    #c0390a 20%,
+    #e8720c 32%,
+    #f5c842 44%,
+    #27ae60 56%,
+    #1a8fc0 68%,
+    #6c3483 80%,
+    #3d1200 92%,
+    #1a0800 100%
+  );
+  background-size: 200% 100%;
+  animation: bannerShift 4s linear infinite;
+  box-shadow:
+    0 -3px 20px rgba(245,200,66,0.5),
+    0 -1px 8px rgba(0,0,0,0.8);
+  border-top: 2px solid rgba(255,255,255,0.15);
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+@keyframes bannerShift {
+  0%   { background-position: 0% 50%;   }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%;   }
+}
+
+/* Left text */
+#shopBanner .bnr-text {
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.92);
+  font-style: italic;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  white-space: nowrap;
+}
+
+#shopBanner .bnr-text strong {
+  font-style: normal;
+  color: #fff9e0;
+  font-size: 14px;
+}
+
+/* CTA Button */
+#shopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: linear-gradient(135deg, #fff9e0 0%, #f5c842 40%, #e8a800 100%);
+  color: #2c0a00;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 30px;
+  border: 2px solid rgba(255,255,255,0.6);
+  box-shadow:
+    0 0 16px rgba(245,200,66,0.7),
+    0 0 32px rgba(245,200,66,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* shimmer sweep on button */
+#shopBtn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.55) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { left: -75%; }
+  60%  { left: 125%; }
+  100% { left: 125%; }
+}
+
+#shopBtn:hover {
+  transform: scale(1.07) translateY(-1px);
+  box-shadow:
+    0 0 24px rgba(245,200,66,0.95),
+    0 0 48px rgba(245,200,66,0.5),
+    0 4px 12px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  background: linear-gradient(135deg,#fffbe8 0%,#ffe066 40%,#f5c000 100%);
+}
+
+#shopBtn:active {
+  transform: scale(1.02) translateY(0px);
+}
+
+/* book icon pulse */
+#shopBtn .btn-icon {
+  font-size: 18px;
+  animation: iconBounce 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes iconBounce {
+  0%,100% { transform: rotate(-8deg) scale(1);   }
+  50%      { transform: rotate( 8deg) scale(1.2); }
+}
+
+/* Right sparkle text */
+#shopBanner .bnr-sparkle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.88);
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  white-space: nowrap;
+  animation: sparkleText 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleText {
+  0%   { opacity: 0.75; text-shadow: 1px 1px 4px rgba(0,0,0,0.8); }
+  100% { opacity: 1;    text-shadow: 0 0 12px rgba(255,240,150,0.9), 1px 1px 4px rgba(0,0,0,0.6); }
+}
+
+/* make room at bottom for banner */
+#wrap { margin-bottom: 52px; }
+</style>
+
+<!-- Banner HTML -->
+<div id="shopBanner">
+  <span class="bnr-text">📚 <strong>Love Books?</strong> Find amazing deals on real tomes!</span>
+
+  <a id="shopBtn"
+     href="https://www.ebay.com/str/bestlittlebookhouse"
+     target="_blank"
+     rel="noopener noreferrer">
+    <span class="btn-icon">📖</span>
+    Shop Today
+  </a>
+
+  <span class="bnr-sparkle">✦ Thousands of titles waiting for you! ✦</span>
+</div>
 <body>
 
 <!-- LIBRARY BACKGROUND -->
@@ -1188,5 +1355,6 @@ gameLoop();
 </script>
 </body>
 </html>
+
 
 
